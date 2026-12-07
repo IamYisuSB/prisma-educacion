@@ -93,8 +93,8 @@ section { padding: 96px 0; }
   border-bottom: 1px solid var(--line);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; gap: 24px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-head); font-weight: 700; font-size: 24px; letter-spacing: 0.04em; }
-.logo svg { width: 34px; height: 34px; }
+.logo { display: inline-flex; align-items: center; text-decoration: none; }
+.logo img { display: block; height: 56px; width: auto; }
 .nav { display: flex; gap: 28px; }
 .nav a { text-decoration: none; font-weight: 600; font-size: 15px; color: var(--ink-soft); }
 .nav a:hover { color: var(--ink); }
@@ -123,8 +123,13 @@ section { padding: 96px 0; }
 .hero h1 .mark { position: relative; white-space: nowrap; }
 .hero h1 .mark svg { position: absolute; left: 0; bottom: -10px; width: 100%; height: 14px; }
 .hero .lead { margin: 28px 0 36px; }
-.hero-art { position: relative; aspect-ratio: 1; }
-.hero-art svg { width: 100%; height: 100%; }
+/* Logo grande sobre un círculo blanco (el haz de luz del logo es blanco y se perdería sobre el crema). */
+.hero-art {
+  position: relative; aspect-ratio: 1;
+  display: grid; place-items: center;
+  background: var(--paper); border-radius: 50%;
+}
+.hero-art img { width: 78%; height: auto; }
 
 /* Qué es */
 .about { background: var(--paper); }
@@ -308,7 +313,9 @@ section { padding: 96px 0; }
 /* Pie */
 footer { background: var(--ink); color: #c9cbe2; padding: 64px 0 40px; }
 footer .wrap { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 48px; }
-footer .logo { color: #fff; }
+/* El logo tiene texto oscuro: en el pie va sobre una tarjeta clara. */
+.logo-foot { background: var(--cream); border-radius: var(--radius-sm); padding: 16px 20px; }
+.logo-foot img { height: auto; width: 200px; }
 footer p { margin-top: 16px; max-width: 320px; font-size: 15px; }
 footer h3 { color: #fff; font-size: 16px; font-family: var(--font-body); font-weight: 700; letter-spacing: 0; margin-bottom: 14px; }
 .socials { display: flex; gap: 12px; }
@@ -336,11 +343,7 @@ footer h3 { color: #fff; font-size: 16px; font-family: var(--font-body); font-we
 
 /* Entrada del hero */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art .ray { transform-origin: 50% 50%; animation: grow 700ms ease-out both; }
-  .hero-art .ray:nth-of-type(2) { animation-delay: 80ms; }
-  .hero-art .ray:nth-of-type(3) { animation-delay: 160ms; }
-  .hero-art .ray:nth-of-type(4) { animation-delay: 240ms; }
-  .hero-art .ray:nth-of-type(5) { animation-delay: 320ms; }
+  .hero-art img { animation: grow 700ms ease-out both; }
   @keyframes grow { from { opacity: 0; } to { opacity: 1; } }
 }
 
