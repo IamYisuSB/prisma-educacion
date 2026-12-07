@@ -31,7 +31,11 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+
+/* Sin recuadro al tocar o hacer clic; el contorno solo aparece al navegar con teclado. */
+a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--sky); outline-offset: 3px; }
 body {
   font-family: var(--font-body);
   color: var(--ink);
