@@ -1,5 +1,5 @@
 // Número de WhatsApp en formato internacional, sin "+" ni espacios (ej. 593991234567).
-const WHATSAPP_NUMBER = "";
+const WHATSAPP_NUMBER = "593968010917";
 
 document.querySelectorAll("[data-wa]").forEach((el) => {
   const text = encodeURIComponent(el.dataset.wa);
